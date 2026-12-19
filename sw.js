@@ -1,7 +1,7 @@
 // Lets the app open even without internet (showing the last saved news and weather).
 // Always tries the network first, so updates to the site show up right away.
-const CACHE = "my-day-v1";
-const SHELL = ["./", "index.html", "styles.css", "app.js", "content.js", "config.js", "icon.svg"];
+const CACHE = "my-day-v2";
+const SHELL = ["./", "index.html", "styles.css", "app.js", "content.js", "icon.svg"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

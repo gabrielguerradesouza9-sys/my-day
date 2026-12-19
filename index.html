@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Day</title>
-<meta name="description" content="A calm daily page: date, weather, traffic, a to-do list, good news, a Chinese word, a gentle exercise and a positive message.">
-<meta name="theme-color" content="#fdf6ec" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1a2b" media="(prefers-color-scheme: dark)">
+<meta name="description" content="A calm daily page: date, weather, a positive message, a to-do list, good news with pictures, a Chinese word and a gentle exercise.">
+<meta name="theme-color" content="#eaf2fe" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#08162b" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="My Day">
@@ -14,10 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Noto+Sans+SC:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -28,49 +25,40 @@
       <button id="lang-es" class="seg-btn" type="button" lang="es">Español</button>
     </div>
     <div class="bar-right">
-      <button id="translate" class="chip" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 0c2.5 2.4 3.8 5.4 3.8 9s-1.3 6.6-3.8 9m0-18C9.5 5.4 8.2 8.4 8.2 12s1.3 6.6 3.8 9M3.5 9h17M3.5 15h17"/></svg><span data-t="translate">Translate</span></button>
+      <button id="translate" class="seg-btn round" type="button" aria-label="Translate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 0c2.5 2.4 3.8 5.4 3.8 9s-1.3 6.6-3.8 9m0-18C9.5 5.4 8.2 8.4 8.2 12s1.3 6.6 3.8 9M3.5 9h17M3.5 15h17"/></svg><span data-t="translate">Translate</span></button>
       <div class="seg" role="group" aria-label="Text size">
-        <button id="smaller" class="seg-btn sz" type="button" aria-label="Smaller text">A−</button>
-        <button id="bigger" class="seg-btn sz" type="button" aria-label="Bigger text">A+</button>
+        <button id="smaller" class="seg-btn" type="button" aria-label="Smaller text">A−</button>
+        <button id="bigger" class="seg-btn" type="button" aria-label="Bigger text">A+</button>
       </div>
     </div>
   </div>
   <div id="translate-panel" class="wrap tpanel" hidden>
-    <p data-t="translateHelp">Choose a language. The page will be translated by Google.</p>
+    <p data-t="translateHelp">Choose a language. Google will translate the page.</p>
     <div id="google_translate_element"></div>
-    <p class="muted small" id="translate-fallback" hidden data-t="translateFallback">If no list appears, use your browser's own Translate option in its menu.</p>
+    <p class="soft small" id="translate-fallback" hidden data-t="translateFallback">If no list appears, use your browser's own Translate option in its menu.</p>
   </div>
 </header>
 
-<section class="sky" id="sky">
-  <svg class="orb" id="orb" viewBox="0 0 200 200" aria-hidden="true">
-    <defs>
-      <radialGradient id="glow"><stop offset="0" stop-color="var(--orb)" stop-opacity=".55"/><stop offset="1" stop-color="var(--orb)" stop-opacity="0"/></radialGradient>
-    </defs>
-    <circle cx="100" cy="100" r="98" fill="url(#glow)"/>
-    <circle cx="100" cy="100" r="44" fill="var(--orb)"/>
-  </svg>
-  <div class="wrap sky-in">
+<section class="sky">
+  <div class="wrap">
     <p class="greet" id="greet">Good morning</p>
     <h1 class="day" id="day">Friday</h1>
     <p class="date" id="date">December 18, 2026</p>
-
     <div class="weather" id="weather" aria-live="polite">
-      <div class="wx skeleton"></div><div class="wx skeleton"></div><div class="wx skeleton"></div>
+      <div class="wx"></div><div class="wx"></div><div class="wx"></div>
     </div>
   </div>
 </section>
 
-<main class="wrap">
+<section class="wrap message" aria-labelledby="msg-h">
+  <h2 id="msg-h" class="label" data-t="msgTitle">Today's message</h2>
+  <blockquote id="message"></blockquote>
+  <button class="listen" id="msg-listen" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Z"/></svg><span data-t="listen">Listen</span></button>
+</section>
 
-  <section class="message" aria-labelledby="msg-h">
-    <h2 id="msg-h" class="label" data-t="msgTitle">Today's message</h2>
-    <blockquote id="message"></blockquote>
-    <button class="listen" id="msg-listen" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Z"/></svg><span data-t="listen">Listen</span></button>
-  </section>
-
-  <div class="grid">
-    <section class="card todo" aria-labelledby="todo-h">
+<main class="wrap main">
+  <aside class="todo" aria-labelledby="todo-h">
+    <div class="todo-in">
       <h2 id="todo-h" data-t="todoTitle">My to-do list</h2>
       <form id="todo-form" class="todo-form" autocomplete="off">
         <label for="todo-input" class="sr" data-t="todoPlaceholder">Write something to remember…</label>
@@ -78,38 +66,10 @@
         <button type="submit" class="btn" data-t="add">Add</button>
       </form>
       <ul id="todo-list" class="todo-list"></ul>
-      <p id="todo-empty" class="muted empty" data-t="todoEmpty">Nothing yet. When you remember something, write it here.</p>
-      <div class="todo-foot">
-        <button id="todo-clear" class="link" type="button" hidden data-t="clearDone">Remove finished items</button>
-        <button id="todo-undo" class="link" type="button" hidden data-t="undo">Undo</button>
-      </div>
-    </section>
-
-    <section class="card zh" aria-labelledby="zh-h">
-      <h2 id="zh-h" data-t="zhTitle">Chinese word of the day</h2>
-      <p class="hanzi" id="zh-hanzi" lang="zh-CN"></p>
-      <p class="pinyin" id="zh-pinyin"></p>
-      <p class="sounds"><span data-t="soundsLike">Sounds like</span> “<span id="zh-sounds"></span>”</p>
-      <p class="meaning" id="zh-meaning"></p>
-      <button class="listen" id="zh-listen" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Z"/></svg><span data-t="hearIt">Hear it</span></button>
-    </section>
-
-    <section class="card ex" aria-labelledby="ex-h">
-      <h2 id="ex-h" data-t="exTitle">Today's gentle exercise</h2>
-      <p class="ex-area" id="ex-area"></p>
-      <h3 class="ex-name" id="ex-name"></h3>
-      <ol class="steps" id="ex-steps"></ol>
-      <p class="reps" id="ex-reps"></p>
-      <button class="btn ghost" id="ex-done" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-t="exDone">I did it</span></button>
-      <p class="muted small" data-t="exNote">Move slowly and stay in a comfortable range. Stop if anything hurts.</p>
-    </section>
-
-    <section class="card traffic" aria-labelledby="tr-h">
-      <h2 id="tr-h" data-t="trafficTitle">Traffic</h2>
-      <div id="traffic-list" class="roads" aria-live="polite"></div>
-      <p class="muted small" id="traffic-time"></p>
-    </section>
-  </div>
+      <p id="todo-empty" class="soft empty" data-t="todoEmpty">Nothing yet. When you remember something, write it here.</p>
+      <button id="todo-clear" class="link" type="button" hidden data-t="clearDone">Remove finished items</button>
+    </div>
+  </aside>
 
   <section class="news" aria-labelledby="news-h">
     <div class="news-head">
@@ -119,17 +79,36 @@
     <div class="tabs" role="tablist" id="tabs"></div>
     <div id="news-list" class="news-list" role="tabpanel" aria-live="polite"></div>
   </section>
-
 </main>
 
+<section class="wrap extras">
+  <div class="extra zh" aria-labelledby="zh-h">
+    <h2 id="zh-h" class="label" data-t="zhTitle">Chinese word of the day</h2>
+    <p class="hanzi notranslate" id="zh-hanzi" lang="zh-CN"></p>
+    <p class="pinyin notranslate" id="zh-pinyin"></p>
+    <p class="soft"><span data-t="soundsLike">Sounds like</span> “<span id="zh-sounds" class="notranslate"></span>”</p>
+    <p class="meaning" id="zh-meaning"></p>
+    <button class="listen" id="zh-listen" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Z"/></svg><span data-t="hearIt">Hear it</span></button>
+  </div>
+
+  <div class="extra ex" aria-labelledby="ex-h">
+    <h2 id="ex-h" class="label" data-t="exTitle">Today's gentle exercise</h2>
+    <h3 class="ex-name" id="ex-name"></h3>
+    <p class="soft" id="ex-area"></p>
+    <ol class="steps" id="ex-steps"></ol>
+    <p class="reps" id="ex-reps"></p>
+    <button class="btn ghost" id="ex-done" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span data-t="exDone">I did it</span></button>
+    <p class="soft small" data-t="exNote">Move slowly and stay in a comfortable range. Stop if anything hurts.</p>
+  </div>
+</section>
+
 <footer class="wrap foot">
-  <p class="muted small" data-t="footer">Weather by Open-Meteo. News from Google News, Good News Network, Positive News and Reasons to be Cheerful. Traffic by TomTom.</p>
+  <p class="soft small" data-t="footer">Weather by Open-Meteo. News from Bing News, Google News, Good News Network, Positive News and Reasons to be Cheerful.</p>
 </footer>
 
 <div id="toast" class="toast" role="status" hidden></div>
 
-<script src="config.js"></script>
 <script src="content.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
